@@ -4,7 +4,11 @@ from core.widget import Widget
 from services.sync_engine_3 import SyncEngine
 
 
+
+
 class LyricsWidget(Widget): #subclass of the Widget class
+    
+
     def __init__(self, widget_id: str, always_on_top: bool = False):
         super().__init__(widget_id, always_on_top)
         self.current_line = ""
