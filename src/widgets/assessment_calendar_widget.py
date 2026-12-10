@@ -10,20 +10,20 @@ class AssessmentCalendarWidget(Widget):
         self.assessments = [] 
         self.days_shown = 14
         self.message = "Yet to be loaded"
-        self.engine = AssessmentEngine()
+        self.engine = AssessmentEngine.instance()
         self.engine.updated.connect(self.show_assessments)
         self.engine.failed.connect(self.show_message)
 
     def start(self):
-        self.engine.start()
+        pass
     def stop(self):
-        self.engine.stop()
+        self.engine.updated.disconnect(self.show_assessments)
+        self.engine.failed.disconnect(self.show_message)
     
 
     def load_state(self, state: dict):
         super().load_state(state)
         self.days_shown = state.get("days_shown", 14)
-        self.engine.set_feeds(state.get("feeds",{}))
         
 
     def show_assessments(self, assessments: list):
