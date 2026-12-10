@@ -4,6 +4,18 @@ from services.calendar_service import fetch_feed, parse_assessments
 
 
 class AssessmentEngine (QObject):
+
+    _instance = None #priv attribute 
+    updated = pyqtSignal(list)
+    failed = pyqtSignal(str)
+
+    @classmethod #like the static method in java
+    def instance(cls):
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance 
+
+
     updated = pyqtSignal(list)
     failed = pyqtSignal(str)
 

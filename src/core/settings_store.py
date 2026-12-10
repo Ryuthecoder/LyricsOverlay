@@ -5,15 +5,6 @@ import os
 class SettingsStore :
 
     _instance = None
-
-    def __new__(cls, *args, **kwargs):
-        if cls._instance == None:
-            cls._instance = super().__new__(cls)
-            return cls._instance
-        else:
-            return cls._instance
-        
-
     
     def __init__(self, path: str):
         self.path = path
@@ -38,4 +29,7 @@ class SettingsStore :
 
     def set_state(self, widget_id: str, state: dict):
         self.data["widgets"][widget_id] = state
+
+    def get_feeds(self):
+        return self.data.get("feeds",{})
     
