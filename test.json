@@ -1,0 +1,14 @@
+{
+   "widgets": {
+      "test": {
+         "x": 836,
+         "y": 123,
+         "always_on_top": true
+      },
+      "test1": {
+         "x": 781,
+         "y": 245,
+         "always_on_top": false
+      }
+   }
+}
