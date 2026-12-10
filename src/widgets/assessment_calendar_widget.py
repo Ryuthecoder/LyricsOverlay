@@ -1,5 +1,6 @@
 from PyQt6.QtCore import Qt, QRect
 from PyQt6.QtGui import QColor
+from core.widget import Widget
 from services.assessment_engine import AssessmentEngine
 
 class AssessmentCalendarWidget(Widget):
@@ -51,5 +52,5 @@ class AssessmentCalendarWidget(Widget):
 
         y=40
         for assessment in self.assessments:
-            painter.drawText(30, y, f"{self.assessments.days_left()}d {assessment.title} ({assessment.course})")
+            painter.drawText(30, y, f"{assessment.days_left()}d {assessment.title} ({assessment.course})")
             y += 20

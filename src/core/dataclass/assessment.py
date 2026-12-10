@@ -5,7 +5,7 @@ from datetime import date
 class Assessment: 
     title: str 
     course: str 
-    date: date 
+    due: date 
 
     def days_left(self):
         return (self.due - date.today()).days

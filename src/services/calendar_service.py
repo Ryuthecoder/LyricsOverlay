@@ -1,9 +1,9 @@
 import requests
-from datetime import date, datatime
+from datetime import date, datetime
 from icalendar import Calendar 
 from core.dataclass.assessment import Assessment
 
-ASSESSMENT_KEY_IDENTIFICATION_WORDS = ["test", "exam","assessment","major","essay","project","presentation","report"]
+ASSESSMENT_KEY_IDENTIFICATION_WORDS = ["Milestone","test", "exam","assessment","major","essay","project","presentation","report"]
 
 
 
@@ -20,7 +20,7 @@ def parse_assessments(ics_text: str, course: str):
 
     for event in calendar.walk("VEVENT"):
         title = str(event.get("SUMMARY"))
-        due = event.get("DISTART").dt
+        due = event.get("DTSTART").dt
 
         if isinstance(due, datetime):
             due = due.date()
@@ -31,7 +31,7 @@ def parse_assessments(ics_text: str, course: str):
     return assessments
 
 def _is_assessment(title: str): #priv
-    for word in ASSESSMENT_WORDS:
+    for word in ASSESSMENT_KEY_IDENTIFICATION_WORDS:
         if word in title.lower():
             return True
     return False

@@ -30,7 +30,7 @@ class AssessmentEngine (QObject):
         assessments = []
         for course, url in self.feeds.items():
             try:
-                ics_text = fetch_feed(url):
+                ics_text = fetch_feed(url)
                 assessments += parse_assessments(ics_text, course)
             except Exception:
                 self.failed.emit(f"could not load {course}")
